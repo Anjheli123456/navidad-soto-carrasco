@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navidad - Familia Soto Carrasco</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #071930, #020813);
+            color: #f0f9ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #7dd3fc;
+            text-shadow: 0 0 8px #00f2fe;
+            user-select: none;
+            z-index: 1000;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+        .card {
+            background: rgba(6, 20, 40, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid #00f2fe;
+            border-radius: 26px;
+            max-width: 440px;
+            width: 100%;
+            padding: 35px 24px;
+            text-align: center;
+            box-shadow: 
+                0 0 15px rgba(0, 242, 254, 0.4),
+                0 0 35px rgba(79, 172, 254, 0.25),
+                inset 0 0 15px rgba(0, 242, 254, 0.15);
+            position: relative;
+            z-index: 10;
+        }
+        .screen {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        .hidden {
+            display: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .subtitle {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.78rem;
+            color: #00f2fe;
+            text-shadow: 0 0 8px rgba(0, 242, 254, 0.6);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.1rem;
+            color: #ffffff;
+            text-shadow: 
+                0 0 10px #00f2fe,
+                0 0 22px #4facfe;
+            margin-bottom: 18px;
+            line-height: 1.1;
+        }
+        .winter-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+            filter: drop-shadow(0 0 12px #00f2fe);
+        }
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0, 12, 28, 0.7);
+            padding: 18px 10px;
+            border-radius: 16px;
+            margin: 25px 0;
+            border: 1px solid #00f2fe;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+        }
+        .time-box span {
+            display: block;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 10px #00f2fe;
+        }
+        .time-box small {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7dd3fc;
+        }
+        .photo-frame {
+            width: 210px;
+            height: 210px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            border: 3px solid #00f2fe;
+            overflow: hidden;
+            box-shadow: 
+                0 0 15px #00f2fe,
+                0 0 30px rgba(79, 172, 254, 0.4);
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .message {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #e0f2fe;
+            margin-bottom: 20px;
+        }
+        .details {
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.45);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        .details p {
+            margin: 7px 0;
+        }
+
+        /* ==================== CARRUSEL HORIZONTAL (HOJA 3) ==================== */
+        .carousel-wrapper {
+            position: relative;
+            margin-bottom: 14px;
+        }
+        .carousel-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            gap: 14px;
+            border-radius: 18px;
+            /* Ocultar barra de scroll fea */
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+        }
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+        .carousel-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            background: rgba(0, 242, 254, 0.08);
+            border: 2px solid #00f2fe;
+            border-radius: 18px;
+            padding: 8px;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            cursor: pointer;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+        /* Flechas laterales para computadora o toque rápido */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(2, 8, 19, 0.75);
+            color: #00f2fe;
+            border: 1.5px solid #00f2fe;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+        .nav-arrow.prev { left: 10px; }
+        .nav-arrow.next { right: 10px; }
+        .photo-counter {
+            font-size: 0.8rem;
+            color: #7dd3fc;
+            margin-bottom: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Visor de foto ampliada al tocar */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 8, 19, 0.94);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        .lightbox.hidden {
+            display: none;
+        }
+        .lightbox img {
+            max-width: 94%;
+            max-height: 80vh;
+            border-radius: 16px;
+            border: 2px solid #00f2fe;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.6);
+        }
+
+        /* Botones */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .btn-open {
+            background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+            color: #020813;
+            box-shadow: 0 0 16px rgba(0, 242, 254, 0.65);
+            animation: pulseGlow 2s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 12px rgba(0, 242, 254, 0.5); }
+            to { box-shadow: 0 0 25px rgba(0, 242, 254, 0.95); }
+        }
+        .btn-open:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 28px rgba(0, 242, 254, 1);
+        }
+        .btn-back {
+            background: transparent;
+            border: 1px solid rgba(0, 242, 254, 0.5);
+            color: #7dd3fc;
+            font-size: 0.82rem;
+            padding: 11px;
+            margin-bottom: 0;
+        }
+        .btn-back:hover {
+            background: rgba(0, 242, 254, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <!-- ==================== HOJA 1: PORTADA NEÓN ==================== -->
+        <div id="page1" class="screen">
+            <span class="winter-icon">❄️🎄❄️</span>
+            <p class="subtitle">Una noche mágica nos espera</p>
+            <h1>Navidad en Familia<br>Soto Carrasco</h1>
+            
+            <p class="message" style="margin-bottom: 10px;">
+                Falta muy poco para volver a reunirnos y celebrar juntos:
+            </p>
+
+            <div class="countdown" id="countdown">
+                <div class="time-box"><span id="days">00</span><small>Días</small></div>
+                <div class="time-box"><span id="hours">00</span><small>Horas</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
+            </div>
+
+            <button onclick="mostrarHoja('page2')" class="btn btn-open">
+                ✨ Abrir Invitación ✨
+            </button>
+        </div>
+
+        <!-- ==================== HOJA 2: DETALLES Y FOTO PRINCIPAL ==================== -->
+        <div id="page2" class="screen hidden">
+            <p class="subtitle">¡Estás invitado!</p>
+            <h1 style="font-size: 2.6rem;">Familia Soto Carrasco</h1>
+
+            <div class="photo-frame">
+                <img src="familia.jpeg" alt="Familia Soto Carrasco" onerror="this.src='familia.jpg'">
+            </div>
+
+            <p class="message">
+                La magia de la Navidad está en compartirla con quienes más amamos. 
+                Abrimos las puertas de nuestro hogar para brindar, cenar y disfrutar una noche inolvidable juntos.
+            </p>
+
+            <div class="details">
+                <p>📅 <strong>Fecha:</strong> Jueves, 24 de Diciembre</p>
+                <p>🕗 <strong>Hora:</strong> 8:00 PM</p>
+                <p>📍 <strong>Lugar:</strong> Jr. José Gálvez 441</p>
+            </div>
+
+            <button onclick="mostrarHoja('page3')" class="btn btn-open">
+                📸 Ver Nuestros Recuerdos
+            </button>
+
+            <button onclick="mostrarHoja('page1')" class="btn btn-back">
+                ← Volver al contador
+            </button>
+        </div>
+
+        <!-- ==================== HOJA 3: CARRUSEL HORIZONTAL (1 AL 18) ==================== -->
+        <div id="page3" class="screen hidden">
+            <p class="subtitle">Momentos inolvidables</p>
+            <h1 style="font-size: 2.5rem;">Nuestros Recuerdos</h1>
+            <p class="message" style="font-size: 0.82rem; margin-bottom: 12px;">
+                Desliza hacia los lados ⇄ o toca una foto para ampliarla
+            </p>
+
+            <!-- Carrusel horizontal -->
+            <div class="carousel-wrapper">
+                <button class="nav-arrow prev" onclick="moverCarrusel(-1)">‹</button>
+                <div class="carousel-track" id="carrusel-fotos"></div>
+                <button class="nav-arrow next" onclick="moverCarrusel(1)">›</button>
+            </div>
+
+            <p class="photo-counter" id="contador-fotos">Foto 1 de 18</p>
+
+            <button onclick="mostrarHoja('page2')" class="btn btn-back">
+                ← Volver a la invitación
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Visor emergente para ver la foto completa sin recortes -->
+    <div id="lightbox" class="lightbox hidden" onclick="cerrarFoto()">
+        <img id="lightbox-img" src="" alt="Recuerdo ampliado">
+        <small style="color: #7dd3fc; margin-top: 12px;">(Toca en cualquier parte para cerrar)</small>
+    </div>
+
+    <script>
+        // Cargar las 18 fotos en el carrusel horizontal
+        const carrusel = document.getElementById('carrusel-fotos');
+        const totalFotos = 18;
+
+        for (let i = 1; i <= totalFotos; i++) {
+            const slide = document.createElement('div');
+            slide.className = 'carousel-slide';
+            slide.onclick = function() { abrirFoto(this); };
+
+            const img = document.createElement('img');
+            img.src = i + '.jpg';
+            img.alt = 'Recuerdo ' + i;
+            img.onerror = function() {
+                if (!this.dataset.probadoJpeg) {
+                    this.dataset.probadoJpeg = 'true';
+                    this.src = i + '.jpeg';
+                } else {
+                    slide.style.display = 'none';
+                }
+            };
+
+            slide.appendChild(img);
+            carrusel.appendChild(slide);
+        }
+
+        // Actualizar el indicador "Foto X de 18" al deslizar con el dedo
+        carrusel.addEventListener('scroll', () => {
+            const anchoSlide = carrusel.clientWidth;
+            if (anchoSlide > 0) {
+                const indiceActual = Math.round(carrusel.scrollLeft / anchoSlide) + 1;
+                document.getElementById('contador-fotos').innerText = `Foto ${indiceActual} de ${totalFotos}`;
+            }
+        });
+
+        // Mover con las flechitas laterales
+        function moverCarrusel(direccion) {
+            const anchoSlide = carrusel.clientWidth;
+            carrusel.scrollBy({ left: direccion * anchoSlide, behavior: 'smooth' });
+        }
+
+        function mostrarHoja(idHoja) {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.add('hidden');
+            document.getElementById(idHoja).classList.remove('hidden');
+        }
+
+        function abrirFoto(elemento) {
+            const imgSrc = elemento.querySelector('img').src;
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        function cerrarFoto() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        const christmasDate = new Date("December 24, 2026 20:00:00").getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = christmasDate - now;
+
+            if (distance > 0) {
+                document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerText = '❄';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 3 + 's';
+            snowflake.style.opacity = Math.random();
+            snowflake.style.fontSize = Math.random() * 12 + 10 + 'px';
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => { snowflake.remove(); }, 6000);
+        }
+        setInterval(createSnowflake, 250);
+    </script>
+</body>
+</html>
